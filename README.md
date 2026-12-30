@@ -99,11 +99,16 @@ Les commentaires d'un contenu à la corbeille sont conservés tant qu'elle n'est
 
 ## Mots interdits
 
-Dans **Admin > Réglages des commentaires**, avec « Tous (réglage commun) » sélectionné, saisir un
-mot ou une expression par ligne. Puis choisir ce qui se passe quand un message en contient un :
+Dans **Admin > Réglages des commentaires**, saisir un mot ou une expression par ligne. Si le site
+public a plusieurs SiteAccess, un sélecteur s'affiche en haut de l'écran : y laisser « Tous
+(réglage commun) », car la liste est commune à tous.
 
-- **Refuser l'envoi :** l'internaute est invité à modifier son message ;
-- **Classer dans les indésirables :** l'internaute n'est pas prévenu et un modérateur décide.
+Choisir ensuite ce qui se passe quand un message contient un de ces mots :
+
+- **Refuser l'envoi** (par défaut) : l'internaute est invité à modifier son message ;
+- **Classer dans les indésirables :** l'internaute n'est pas prévenu et un modérateur décide. Le
+  message n'est pas transmis à Akismet. Comme tout indésirable, il est supprimé après 30 jours
+  s'il n'est pas publié avant (durée réglable, voir « Conservation des indésirables »).
 
 Le filtre porte sur le message, pas sur le nom ni le site web. Il ignore les majuscules et les
 accents, et ne détecte que les mots entiers : `casino` ne bloque pas « casinos », `casino*` si.
