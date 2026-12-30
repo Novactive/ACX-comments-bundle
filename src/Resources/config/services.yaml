@@ -1,0 +1,52 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    ACX\CommentsBundle\Repository\CommentRepository:
+        arguments:
+            $connection: '@ibexa.persistence.connection'
+
+    ACX\CommentsBundle\Repository\ContentTypeSettings:
+        arguments:
+            $connection: '@ibexa.persistence.connection'
+            $defaultContentTypes: '%acx_comments.content_types%'
+
+    ACX\CommentsBundle\Repository\BlockedWords:
+        arguments:
+            $connection: '@ibexa.persistence.connection'
+
+    ACX\CommentsBundle\Spam\AkismetChecker:
+        arguments:
+            $apiKey: '%acx_comments.akismet.api_key%'
+            $testMode: '%acx_comments.akismet.test_mode%'
+
+    ACX\CommentsBundle\Controller\:
+        resource: '../../Controller/'
+        tags: ['controller.service_arguments']
+
+    ACX\CommentsBundle\Controller\CommentController:
+        tags: ['controller.service_arguments']
+        arguments:
+            $limiter: '@limiter.acx_comments'
+
+    ACX\CommentsBundle\EventListener\MenuListener: ~
+
+    ACX\CommentsBundle\Command\InstallCommand:
+        arguments:
+            $connection: '@ibexa.persistence.connection'
+            $projectDir: '%kernel.project_dir%'
+
+    # Exécutées par "ibexa:cron:run".
+    ACX\CommentsBundle\Command\PurgeCommand:
+        arguments:
+            $spamRetentionDays: '%acx_comments.spam_retention_days%'
+        tags:
+            - { name: ibexa.cron.job, schedule: '17 3 * * *' }
+
+    ACX\CommentsBundle\Command\NotifyCommand:
+        arguments:
+            $config: '%acx_comments.notifications%'
+        tags:
+            - { name: ibexa.cron.job, schedule: '0 8 * * *' }

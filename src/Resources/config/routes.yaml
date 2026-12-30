@@ -1,0 +1,30 @@
+acx_comments.thread:
+    path: /comments/{contentId}
+    controller: ACX\CommentsBundle\Controller\CommentController::thread
+    methods: [GET, POST]
+    requirements: { contentId: '\d+' }
+
+acx_comments.moderation:
+    path: /comments/moderation
+    controller: ACX\CommentsBundle\Controller\ModerationController::list
+    methods: [GET]
+    defaults: { siteaccess_group_whitelist: [admin_group] }
+
+acx_comments.moderation.update:
+    path: /comments/moderation/{id}/{action}
+    controller: ACX\CommentsBundle\Controller\ModerationController::update
+    methods: [POST]
+    requirements: { id: '\d+', action: 'approve|delete' }
+    defaults: { siteaccess_group_whitelist: [admin_group] }
+
+acx_comments.settings:
+    path: /comments/settings
+    controller: ACX\CommentsBundle\Controller\SettingsController::edit
+    methods: [GET, POST]
+    defaults: { siteaccess_group_whitelist: [admin_group] }
+
+acx_comments.blocked_words:
+    path: /comments/settings/blocked-words
+    controller: ACX\CommentsBundle\Controller\SettingsController::blockedWords
+    methods: [POST]
+    defaults: { siteaccess_group_whitelist: [admin_group] }

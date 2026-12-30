@@ -1,0 +1,58 @@
+{% extends '@ibexadesign/ui/layout.html.twig' %}
+{% trans_default_domain 'acx_comments' %}
+
+{% block breadcrumbs %}
+    {% include '@ibexadesign/ui/breadcrumbs.html.twig' with { items: [{ value: 'menu.moderation'|trans }] } %}
+{% endblock %}
+
+{% block header %}
+    {% include '@ibexadesign/ui/page_title.html.twig' with { title: 'menu.moderation'|trans } %}
+{% endblock %}
+
+{% block content %}
+    <section class="container ibexa-container">
+        <ul class="nav nav-tabs ibexa-tabs mb-4">
+            {% for name, count in counts %}
+                <li class="nav-item ibexa-tabs__tab{{ name == tab ? ' ibexa-tabs__tab--active' }}">
+                    <a class="nav-link ibexa-tabs__link{{ name == tab ? ' active' }}" href="{{ path('acx_comments.moderation', { tab: name }) }}"{% if name == tab %} aria-current="page"{% endif %}>{{ ('moderation.tab.' ~ name)|trans }} ({{ count }})</a>
+                </li>
+            {% endfor %}
+        </ul>
+        <table class="ibexa-table table">
+            <thead><tr>
+                {% for column in ['number', 'date', 'content', 'author', 'comment'] %}<th>{{ ('moderation.column.' ~ column)|trans }}</th>{% endfor %}
+                <th></th>
+            </tr></thead>
+            <tbody>
+            {% for comment in pager.currentPageResults %}
+                <tr>
+                    <td>{{ comment.id }}</td>
+                    <td>{{ comment.created_at|date('date.format_time'|trans) }}</td>
+                    <td>#{{ comment.content_id }}</td>
+                    <td>
+                        {{ comment.author }}<br>
+                        <a href="mailto:{{ comment.email }}">{{ comment.email }}</a>
+                        {% if comment.website %}<br>{{ comment.website }}{% endif %}
+                    </td>
+                    <td>{% if comment.parent_id %}<em>{{ 'moderation.reply_to'|trans({ '%id%': comment.parent_id }) }}</em><br>{% endif %}{{ comment.body|nl2br }}</td>
+                    <td>
+                        {% for action in tab == 'approved' ? ['delete'] : ['approve', 'delete'] %}
+                            <form method="post" action="{{ path('acx_comments.moderation.update', { id: comment.id, action: action }) }}" style="display:inline">
+                                <input type="hidden" name="_token" value="{{ csrf_token('moderate_comment') }}">
+                                <input type="hidden" name="tab" value="{{ tab }}">
+                                <input type="hidden" name="page" value="{{ pager.currentPage }}">
+                                <button class="btn ibexa-btn ibexa-btn--{{ action == 'approve' ? 'primary' : 'secondary' }}">{{ ('moderation.' ~ action)|trans }}</button>
+                            </form>
+                        {% endfor %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">{{ 'moderation.empty'|trans }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% if pager.haveToPaginate %}
+            {% include '@ibexadesign/ui/pagination.html.twig' with { pager: pager } %}
+        {% endif %}
+    </section>
+{% endblock %}

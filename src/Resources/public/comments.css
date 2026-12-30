@@ -1,0 +1,24 @@
+.comments { --comments-accent: #0077b3; max-width: 850px; }
+.comments h2 { font-size: 1.25rem; margin: 2.5rem 0 1rem; }
+.comments__list { list-style: none; margin: 0; padding: 0; }
+.comments__list .comments__list { margin-left: clamp(12px, 5vw, 60px); }
+/* Au-delà de 3 niveaux, on n'indente plus. */
+.comments__list .comments__list .comments__list .comments__list { margin-left: 0; }
+.comments__item { display: flex; gap: 20px; padding: 20px 0; }
+.comments__avatar { flex: 0 0 40px; width: 40px; height: 40px; }
+.comments__content { flex: 1; min-width: 0; padding-bottom: 20px; border-bottom: 1px solid #ddd; overflow-wrap: anywhere; }
+.comments__header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.comments__content p { margin: 0 0 8px; }
+.comments__header a, .comments__link { color: var(--comments-accent); }
+.comments__link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.comments__link:hover { text-decoration: underline; }
+.comments__pending { font-style: italic; color: #666; }
+.comments__success { padding: 12px 16px; background: #e8f5e9; }
+.comments label { display: block; margin-bottom: 8px; font-weight: 600; }
+.comments label.required::after { content: " *"; }
+.comments input:not([type="hidden"]), .comments textarea { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #8a8a8a; background: #fafafa; font: inherit; }
+.comments__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin: 20px 0; }
+.comments__submit { padding: 12px 18px; border: 0; background: var(--comments-accent); color: #fff; font: inherit; cursor: pointer; }
+.comments__submit:disabled { opacity: .6; }
+.comments__trap { position: absolute; left: -9999px; }
+.comments form ul { margin: 4px 0; padding: 0; list-style: none; color: #b00020; }

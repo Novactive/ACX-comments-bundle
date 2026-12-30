@@ -1,0 +1,10 @@
+{# Paramètre attendu : content_id #}
+{% trans_default_domain 'acx_comments' %}
+<link rel="stylesheet" href="{{ asset('bundles/acxcomments/comments.css') }}">
+<section class="comments"
+    data-comments-url="{{ path('acx_comments.thread', { contentId: content_id }) }}"
+    data-error-load="{{ 'error.load'|trans }}"
+    data-error-send="{{ 'error.send'|trans }}">
+    <noscript>{{ 'noscript'|trans }}</noscript>
+</section>
+<script src="{{ asset('bundles/acxcomments/comments.js') }}" defer></script>

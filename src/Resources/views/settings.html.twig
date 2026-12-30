@@ -1,0 +1,69 @@
+{% extends '@ibexadesign/ui/layout.html.twig' %}
+
+{% trans_default_domain 'acx_comments' %}
+
+{% block breadcrumbs %}
+    {% include '@ibexadesign/ui/breadcrumbs.html.twig' with { items: [{ value: 'settings.admin'|trans }, { value: 'menu.settings'|trans }] } %}
+{% endblock %}
+
+{% block header %}
+    {% include '@ibexadesign/ui/page_title.html.twig' with { title: 'menu.settings'|trans } %}
+{% endblock %}
+
+{% block content %}
+    <section class="container ibexa-container">
+        {% if site_accesses|length > 1 %}
+            <form method="get" action="{{ path('acx_comments.settings') }}" class="mb-4">
+                <label for="comments-site-access">{{ 'settings.site_access'|trans }}</label>
+                <select id="comments-site-access" name="site_access" class="ibexa-input ibexa-input--select form-select">
+                    <option value="">{{ 'settings.all_site_accesses'|trans }}</option>
+                    {% for name in site_accesses %}<option value="{{ name }}"{{ name == site_access ? ' selected' }}>{{ name }}</option>{% endfor %}
+                </select>
+                <button type="submit" class="btn ibexa-btn ibexa-btn--secondary">{{ 'settings.show'|trans }}</button>
+            </form>
+        {% endif %}
+        <p>{{ 'settings.help'|trans }}</p>
+        {% if site_access %}<p>{{ (has_own_settings ? 'settings.own' : 'settings.inherited')|trans({ '%site_access%': site_access }) }}</p>{% endif %}
+        <form method="post" action="{{ path('acx_comments.settings', site_access ? { site_access: site_access } : {}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('comment_settings') }}">
+            {% for group in groups %}
+                <h2>{{ group.name }}</h2>
+                <table class="ibexa-table table">
+                    <thead><tr><th>{{ 'settings.column.comments'|trans }}</th><th>{{ 'settings.column.type'|trans }}</th><th>{{ 'settings.column.identifier'|trans }}</th></tr></thead>
+                    <tbody>
+                    {% for type in group.content_types %}
+                        <tr>
+                            <td><input type="checkbox" class="ibexa-input ibexa-input--checkbox" id="comments-type-{{ type.id }}" name="enabled[]" value="{{ type.id }}"{{ type.enabled ? ' checked' }}></td>
+                            <td><label for="comments-type-{{ type.id }}">{{ type.name }}</label></td>
+                            <td>{{ type.identifier }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endfor %}
+            <button type="submit" class="btn ibexa-btn ibexa-btn--primary">{{ 'settings.save'|trans }}</button>
+            {% if has_own_settings %}<button type="submit" name="reset" value="1" class="btn ibexa-btn ibexa-btn--secondary">{{ 'settings.reset'|trans }}</button>{% endif %}
+        </form>
+        {% if not site_access %}
+            <h2 class="mt-5">{{ 'blocked_words.title'|trans }}</h2>
+            <form method="post" action="{{ path('acx_comments.blocked_words') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('comment_settings') }}">
+                <p id="comments-blocked-words-help">{{ 'blocked_words.help'|trans }}</p>
+                <div class="mb-3">
+                    <label for="comments-blocked-words">{{ 'blocked_words.words'|trans }}</label>
+                    <textarea id="comments-blocked-words" name="words" rows="8" class="ibexa-input ibexa-input--textarea form-control" aria-describedby="comments-blocked-words-help">{{ '\n' ~ blocked_words }}</textarea>
+                </div>
+                <fieldset class="mb-3">
+                    <legend>{{ 'blocked_words.action'|trans }}</legend>
+                    {% for action in blocked_words_actions %}
+                        <div>
+                            <input type="radio" class="ibexa-input ibexa-input--radio" id="comments-blocked-{{ action }}" name="action" value="{{ action }}"{{ action == blocked_words_action ? ' checked' }}>
+                            <label for="comments-blocked-{{ action }}">{{ ('blocked_words.action.' ~ action)|trans }}</label>
+                        </div>
+                    {% endfor %}
+                </fieldset>
+                <button type="submit" class="btn ibexa-btn ibexa-btn--primary">{{ 'settings.save'|trans }}</button>
+            </form>
+        {% endif %}
+    </section>
+{% endblock %}

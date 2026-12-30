@@ -1,0 +1,4 @@
+role.policy.comments: "Commentaires"
+role.policy.comments.all_functions: "Commentaires / Toutes les fonctions"
+role.policy.comments.moderate: "Commentaires / Modérer"
+role.policy.comments.configure: "Commentaires / Configurer"

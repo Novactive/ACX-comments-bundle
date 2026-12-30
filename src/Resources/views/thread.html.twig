@@ -1,0 +1,48 @@
+{% trans_default_domain 'acx_comments' %}
+{% macro thread(comments) %}
+    {% import _self as ui %}
+    <ol class="comments__list">
+        {% for comment in comments %}
+            <li>
+                <article class="comments__item" id="comment-{{ comment.id }}">
+                    <svg class="comments__avatar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#c4c4c4"/><circle cx="20" cy="16" r="7" fill="#fff"/><path d="M7 35a13 11 0 0 1 26 0 20 20 0 0 1-26 0z" fill="#fff"/></svg>
+                    <div class="comments__content">
+                        <header class="comments__header">
+                            <p>
+                                {% if comment.website %}<a href="{{ comment.website }}" rel="nofollow ugc noopener">{{ comment.author }}</a>{% else %}<strong>{{ comment.author }}</strong>{% endif %}
+                                - <time datetime="{{ comment.created_at|date('c') }}">{{ comment.created_at|date('date.format'|trans) }}</time>
+                            </p>
+                            {% if comment.status == 1 %}
+                                <button type="button" class="comments__link" data-reply-to="{{ comment.id }}" aria-label="{{ 'thread.reply_to'|trans({ '%author%': comment.author }) }}">{{ 'thread.reply'|trans }}</button>
+                            {% endif %}
+                        </header>
+                        {% if comment.status != 1 %}<p class="comments__pending">{{ 'thread.pending'|trans }}</p>{% endif %}
+                        <p>{{ comment.body|nl2br }}</p>
+                    </div>
+                </article>
+                {% if comment.replies %}{{ ui.thread(comment.replies) }}{% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+{% endmacro %}
+{% import _self as ui %}
+
+{% if comments %}<h2>{{ 'thread.title'|trans }}</h2>{{ ui.thread(comments) }}{% endif %}
+
+<div class="comments__form" data-comment-form data-title="{{ 'form.title'|trans }}" data-title-reply="{{ 'form.title_reply'|trans }}">
+    <h2>{{ 'form.title'|trans }}</h2>
+    {% if submitted %}<p class="comments__success" role="status">{{ 'form.success'|trans }}</p>{% endif %}
+    <p>{{ 'form.help'|trans }}</p>
+    <button type="button" class="comments__link" data-cancel-reply hidden>{{ 'form.cancel_reply'|trans }}</button>
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.body) }}
+        <div class="comments__fields">
+            {{ form_row(form.author) }}
+            {{ form_row(form.email) }}
+            {{ form_row(form.website) }}
+        </div>
+        <div class="comments__trap" aria-hidden="true">{{ form_row(form.subject_check) }}</div>
+        <button type="submit" class="comments__submit">{{ 'form.submit'|trans }}</button>
+    {{ form_end(form) }}
+</div>
