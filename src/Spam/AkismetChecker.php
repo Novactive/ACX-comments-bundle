@@ -1,5 +1,15 @@
 <?php
 
+/**
+ * ACXCommentsBundle.
+ *
+ * @package   ACX\CommentsBundle
+ *
+ * @author    AlmaviaCX <dirtech.web@almaviacx.com>
+ * @copyright 2026 Novactive
+ * @license   https://github.com/Novactive/ACX-comments-bundle/blob/main/LICENSE MIT Licence
+ */
+
 declare(strict_types=1);
 
 namespace ACX\CommentsBundle\Spam;

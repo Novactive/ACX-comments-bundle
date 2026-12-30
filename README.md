@@ -206,3 +206,7 @@ framework:
 - Les commentaires d'un contenu sont partagés entre ses langues et ses SiteAccess.
 - Les commentaires publiés ne sont jamais purgés tant que leur contenu existe.
 - Les messages des commandes console sont en français.
+
+## Licence
+
+[MIT](LICENSE)

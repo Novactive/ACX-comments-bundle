@@ -2,7 +2,17 @@
     "name": "acx/comments-bundle",
     "description": "Commentaires des internautes sur les contenus Ibexa 4, avec modération",
     "type": "symfony-bundle",
-    "license": "proprietary",
+    "homepage": "https://github.com/Novactive/ACX-comments-bundle",
+    "authors": [
+        {
+            "name": "AlmaviaCX",
+            "homepage": "https://almaviacx.com/expertises/web-mobile/",
+            "email": "dirtech.web@almaviacx.com"
+        }
+    ],
+    "license": [
+        "MIT"
+    ],
     "require": {
         "php": "^7.4 || ^8.0",
         "ext-intl": "*",
